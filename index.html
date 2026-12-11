@@ -94,9 +94,6 @@ function openView(src,label,file){
  const hs=document.getElementById('hotspots');hs.innerHTML='';
  const current=file||((src.split('/').pop()||'').replace('.png',''));activeScreen=current;buildScreenTabs(current);
  const idx=allScreens.findIndex(x=>x.file===current);document.getElementById("prevScreen").disabled=idx<=0;document.getElementById("nextScreen").disabled=idx<0||idx>=allScreens.length-1;syncAppTabs(current);
- // Page-specific prototype hotspots are added above after the screen is rendered.
-}
-
  const add=(x,y,w,h,title,target)=>makeHotspot(hs,x/402*100,y/874*100,w/402*100,h/874*100,title,target);
  const commonTabs=()=>{add(10,811,76,57,'花园','07-home');add(86,811,76,57,'发现','11-discover-home');add(163,811,76,57,'记录','17-record-shortcuts');add(239,811,76,57,'疗愈','24-wellness-space');add(316,811,76,57,'我的','04-profile')};
  if(current==='07-home'){
@@ -131,6 +128,7 @@ function openView(src,label,file){
  } else {
   makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');commonTabs();
  }
+}
 
 function closeView(){document.getElementById('detail').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView()});
