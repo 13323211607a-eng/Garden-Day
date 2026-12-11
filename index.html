@@ -1,58 +1,181 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101116">
-<title>今日花园 · Garden Day</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ee"><title>今日花园 · Garden Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101116;color:#f7f7f7;font-family:Inter,"Noto Sans SC",sans-serif;padding:56px 32px 80px}.wrap{max-width:1240px;margin:auto}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#a7acc1;display:inline-block;margin-bottom:22px}.back:hover{color:#b179f4}h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{color:#a7acc1;font-size:15px;line-height:1.7;margin:12px 0 8px}.meta{color:#6b6f8c;font-size:13px;margin-bottom:42px}.section{margin:40px 0}.section h2{font-size:15px;font-weight:600;color:#b179f4;letter-spacing:1px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.shot{display:block;background:#1e2028;border-radius:18px;padding:14px 14px 12px;transition:transform .15s,background .15s;cursor:pointer;border:0;text-align:left;color:inherit}.shot:hover{transform:translateY(-3px);background:#282a36}.ph{display:block;position:relative;width:100%;aspect-ratio:402/958;border-radius:12px;overflow:hidden;background:#e7ece3}.ph img{width:100%;height:100%;object-fit:contain;display:block}.t{font-size:13px;font-weight:600;margin-top:12px;display:block}.detail{position:fixed;inset:0;background:#090a0ddd;z-index:9;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.detail.open{display:flex}.viewer{position:relative;width:min(460px,90vw);height:min(92vh,1000px);display:flex;align-items:center;justify-content:center}.viewer.cropped{width:min(360px,90vw)}.viewer img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 70px #0009}.close{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#282a36;color:#fff;font-size:22px;cursor:pointer}.viewer-title{position:absolute;bottom:-32px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.footer{color:#6b6f8c;font-size:12px;border-top:1px solid #2a2c36;padding-top:20px;margin-top:56px}
-@media(max-width:650px){body{padding:30px 16px 50px}h1{font-size:28px}.sub{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shot{padding:9px;border-radius:14px}.t{font-size:11px}.viewer{width:90vw;height:82vh}.close{right:-7px;top:-8px}}
-</style>
-</head>
-<body><div class="wrap">
-<a class="back" href="https://www.figma.com/design/sAyI1CJePdgD9uI4awgJVo/Untitled?node-id=0-1">← Figma Design</a>
-<h1>今日花园 <span style="color:#a7acc1">Garden Day</span></h1>
-<p class="sub">GARDEN DAY · 按照 Figma 原始画板展示</p>
-<div class="meta">FIGMA ORIGINAL FRAMES · 39 SCREENS</div>
-<div id="gallery"></div><div class="footer">GARDEN DAY · FIGMA SCREEN MAP</div></div>
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="画板原图预览" onclick="if(event.target===this)closeView()"><div class="viewer"><button class="close" onclick="closeView()" aria-label="关闭">×</button><img id="large" alt=""><div class="viewer-title" id="caption"></div></div></div>
+:root{--ink:#293c33;--sage:#46705a;--sage2:#6e8c72;--paper:#fcfaf4;--line:#e8e6dc;--muted:#788177;--shadow:0 18px 60px #27382b18}
+*{box-sizing:border-box}body{margin:0;background:#edf0e9;color:var(--ink);font-family:"Noto Sans SC",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1180px;margin:0 auto;padding:24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;min-height:100vh}
+.sidebar{position:sticky;top:24px;height:calc(100vh - 48px);background:#f9f8f1;border:1px solid #e7e7dc;border-radius:28px;padding:22px 16px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 6px 22px}.brand-mark{width:42px;height:42px;border-radius:14px;background:#e5eddf;display:grid;place-items:center;font-size:24px}.brand strong{display:block;font-size:16px}.brand small{color:var(--muted);font-size:10px;letter-spacing:2px}
+.navlabel{font-size:10px;color:#9aa094;letter-spacing:1.5px;padding:14px 10px 7px}.nav{display:grid;gap:5px}.nav button,.side-link{border:0;background:transparent;text-align:left;color:#59675d;border-radius:13px;padding:11px 12px;font-size:13px;display:flex;align-items:center;gap:10px}.nav button.active,.nav button:hover,.side-link:hover{background:#eaf0e5;color:var(--sage);font-weight:700}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}.side-link{width:100%}
+.main{min-width:0}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.crumb{font-size:12px;color:#899185}.top-actions{display:flex;gap:8px}.soft{border:1px solid #e2e6dc;background:#fafaf5;color:var(--sage);border-radius:99px;padding:9px 14px;font-size:12px}.soft:hover{background:#edf3e9}
+.stage{display:grid;grid-template-columns:minmax(300px,440px) minmax(260px,1fr);gap:24px;align-items:start}
+.device-wrap{display:flex;justify-content:center}.device{width:min(100%,402px);background:var(--paper);border:7px solid #29342e;border-radius:38px;padding:0;overflow:hidden;box-shadow:0 24px 65px #1d2b2330;position:relative}
+.screen{width:100%;background:#fffaf0;display:block;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin}.screen img{width:100%;height:auto;display:block}
+.screen-foot{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#f8f7ef;border-top:1px solid #ebe8dc;font-size:10px;color:#788177}
+.panel{background:#fbfaf4;border:1px solid #e7e7dc;border-radius:26px;padding:22px;box-shadow:var(--shadow);min-height:300px}.panel h1{font-size:23px;line-height:1.3;margin:0 0 6px}.eyebrow{font-size:10px;color:var(--sage);letter-spacing:2px;font-family:"DM Serif Display",serif}.desc{font-size:12px;color:#7d8579;line-height:1.8;margin:0 0 18px}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{border:1px solid #e6e8de;background:#fffefa;color:var(--ink);border-radius:15px;padding:12px;text-align:left;font-size:12px;line-height:1.5;min-height:52px}.action:hover{border-color:#9bb39b;background:#f4f7ef}.action.primary{background:var(--sage);color:white;border-color:var(--sage)}.action.wide{grid-column:1/-1}
+.state-card{background:#f0f3e9;border:1px solid #e0e8d9;border-radius:18px;padding:14px;margin:16px 0;font-size:12px;color:#566557;line-height:1.8}.state-card strong{color:var(--ink)}.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pill{padding:6px 10px;border:1px solid #dfe5d9;background:#fff;border-radius:99px;font-size:11px;color:#536957}.pill.on{background:#e0ebdd;border-color:#88a68b}
+.progress{height:7px;background:#e5e9de;border-radius:9px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#789979;border-radius:9px}
+.status{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:11px;color:#8a9186;display:flex;justify-content:space-between;gap:12px}
+.modal-back{position:fixed;inset:0;background:#18251db3;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-back.show{display:flex}.modal{background:#fcfaf4;width:min(460px,100%);border-radius:24px;padding:22px;box-shadow:0 25px 90px #0004}.modal h2{font-size:19px;margin:0 0 12px}.modal p{font-size:12px;color:#788177;line-height:1.7}.modal input,.modal textarea{width:100%;border:1px solid #dfe5d9;background:#fff;border-radius:12px;padding:12px;color:var(--ink);margin:7px 0 12px}.modal textarea{min-height:110px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#293c33;color:white;padding:11px 18px;border-radius:99px;font-size:12px;z-index:30;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.shell{display:block;padding:12px}.sidebar{position:fixed;z-index:10;left:10px;right:10px;bottom:10px;top:auto;height:auto;border-radius:20px;padding:7px 8px;display:block}.brand,.navlabel,.side-bottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 8px;font-size:10px;flex:1;text-align:center;align-items:center}.nav button span:first-child{font-size:17px}.topbar{margin:6px 4px 12px}.stage{display:flex;flex-direction:column;align-items:center;gap:14px}.device{width:min(100%,402px);border-width:5px;border-radius:30px}.screen{max-height:none}.panel{width:min(100%,520px);padding:18px;margin-bottom:84px}.main{padding-bottom:85px}.top-actions .soft{padding:8px 10px}.status{font-size:10px}}
+</style></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">🌼</div><div><strong>今日花园</strong><small>GARDEN DAY</small></div></div>
+ <div class="navlabel">GARDEN DAY</div>
+ <nav class="nav" id="nav"></nav>
+ <div class="side-bottom"><button class="side-link" data-go="03">☷ 全部页面地图</button><button class="side-link" data-go="06">⚙ 个人设置</button></div>
+</aside>
+<main class="main">
+ <div class="topbar"><div class="crumb" id="crumb">GARDEN DAY / 今日花园</div><div class="top-actions"><button class="soft" id="allPages">☷ 页面地图</button><button class="soft" id="notify">♧ 通知</button></div></div>
+ <div class="stage">
+  <div class="device-wrap"><div class="device"><div class="screen" id="screen"></div><div class="screen-foot"><span id="screenName">Figma 原始画板</span><span>402 × 874</span></div></div></div>
+  <section class="panel"><div class="eyebrow">GARDEN DAY · INTERACTIVE</div><h1 id="title">今日花园</h1><p class="desc" id="desc">沿着原始 Figma 设计的页面路径探索花园。</p><div class="actions" id="actions"></div><div class="state-card" id="state"></div><div class="status"><span>交互状态保存在当前浏览器</span><span id="saveState">本地自动保存</span></div></section>
+ </div>
+</main></div>
+<div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle">记录</h2><div id="modalBody"></div><div class="modal-actions"><button class="soft" id="modalCancel">取消</button><button class="soft" id="modalSave" style="background:#46705a;color:white">保存</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const groups=[
-["引导与导航",[
-["01 启动页 · 欢迎花园","01-welcome"],["01A 花园引导 · 从一朵花开始","01a-onboarding-flower"],["01B 花园引导 · 给心情留一块空地","01b-onboarding-mood"],["02 兴趣选择 · 个性化引导","02-interests"],["03 页面地图 · 全局导航抽屉","03-page-map"],["04 我的 · 个人主页","04-profile"],["05 通知中心 · 花园动态","05-notifications"],["06 个人设置 · 偏好管理","06-settings"]
-]],
-["花园",[
-["07 今日花园 · 首页","07-home"],["08 我的花园 · 植物养成","08-my-garden"],["09 大花圃 · 晴朗白昼","09-big-garden-day"],["10 大花圃 · 夜间花圃","10-big-garden-night"],["33 大花圃 · 插花工坊","33-floral-studio"],["34 插花工坊 · 花束收藏","34-bouquet-collection"],["35 插花工坊 · 未收获花材","35-empty-flower-materials"],["36 花束收藏 · 作品详情","36-bouquet-detail"]
-]],
-["发现",[
-["11 发现 · 主页推荐","11-discover-home"],["12 发现 · AI灵感浮层","12-discover-ai"],["13 发现 · 好物频道","13-discover-goods"],["14 发现推荐 · 野花专题","14-wildflower-topic"],["15 探店详情 · 笔记与评论","15-place-detail"],["16 好物详情 · 器物测评","16-goods-detail"]
-]],
-["记录",[
-["17 记录弹窗 · 快捷入口","17-record-shortcuts"],["18 日记编辑 · 写日记","18-diary-editor"],["19 拍照打卡 · 城市印章","19-city-stamp"],["20 好物发布 · 分享好物","20-share-goods"],["21 情绪选择 · 此刻感受","21-mood-picker"],["22 情绪日历 · 五月日记","22-mood-calendar"],["23 情绪报告 · 五月洞察","23-mood-report"]
-]],
-["疗愈",[
-["24 疗愈 · 放松空间","24-wellness-space"],["25 呼吸练习 · 正念计时","25-breathing"],["26 自然声音 · 沉浸播放器","26-nature-audio"],["27 情绪垃圾桶 · 写下烦恼","27-emotion-bin-write"],["27a 情绪垃圾桶 · 纸团投递动效","27a-paper-ball-motion"],["28 情绪垃圾桶 · 治愈花束","28-healing-bouquet"]
-]],
-["星座",[
-["29 星座运势 · 今日星象","29-zodiac-forecast"],["30 摇签结果 · 幸运星座签","30-lucky-sign"],["30 摇一摇 · 动画揭晓","30a-shake-reveal"],["31 星座详情 · 金牛座","31-taurus-detail"]
-]]
+const P=[
+["01","01-welcome.png","01 启动页 · 欢迎花园","引导","欢迎来到花园日。"],
+["01A","01a-onboarding-flower.png","01A 花园引导 · 从一朵花开始","引导","从一朵花开始，慢慢认识自己的花园。"],
+["01B","01b-onboarding-mood.png","01B 花园引导 · 给心情留一块空地","引导","给心情留一块空地。"],
+["02","02-interests.png","02 兴趣选择 · 个性化引导","引导","选择你感兴趣的内容，完成花园偏好设置。"],
+["03","03-page-map.png","03 页面地图 · 全局导航抽屉","导航","查看全部功能入口。"],
+["04","04-profile.png","04 个人主页","我的","个人资料与花园足迹。"],
+["05","05-notifications.png","05 通知中心 · 花园动态","我的","查看花园动态与提醒。"],
+["06","06-settings.png","06 个人设置 · 偏好管理","我的","管理个人偏好。"],
+["07","07-home.png","07 今日花园 · 首页","花园","每一天，种成喜欢的样子。"],
+["08","08-my-garden.png","08 我的花园 · 植物养成","花园","照料已经种下的植物。"],
+["09","09-big-garden-day.png","09 大花圃 · 晴朗白昼","花园","在大花圃里收获盛开的花。"],
+["10","10-big-garden-night.png","10 大花圃 · 夜间花圃","花园","夜色下的大花圃。"],
+["11","11-discover-home.png","11 发现 · 主页推荐","发现","发现生活灵感与好去处。"],
+["12","12-discover-ai.png","12 发现 · AI 灵感浮层","发现","用 AI 灵感探索新内容。"],
+["13","13-discover-goods.png","13 发现 · 好物频道","发现","看看值得收藏的生活好物。"],
+["14","14-wildflower-topic.png","14 发现推荐 · 野花专题","发现","走进野花专题。"],
+["15","15-place-detail.png","15 探店详情 · 笔记与评论","发现","查看地点笔记与评论。"],
+["16","16-goods-detail.png","16 好物详情 · 器物测评","发现","查看好物详情。"],
+["17","17-record-shortcuts.png","17 记录弹窗 · 快捷入口","记录","选择一种方式，记录今天。"],
+["18","18-diary-editor.png","18 日记编辑 · 写日记","记录","把今天的心情写下来。"],
+["19","19-city-stamp.png","19 拍照打卡 · 城市印章","记录","为今天留下一枚城市印章。"],
+["20","20-share-goods.png","20 好物发布 · 分享好物","记录","分享最近喜欢的好物。"],
+["21","21-mood-picker.png","21 情绪选择 · 此刻感受","记录","为此刻的心情选一个词。"],
+["22","22-mood-calendar.png","22 情绪日历 · 五月日记","记录","回看这个月的心情变化。"],
+["23","23-mood-report.png","23 情绪报告 · 五月洞察","记录","看看自己的情绪趋势。"],
+["24","24-wellness-space.png","24 疗愈 · 放松空间","疗愈","给自己一点放松时间。"],
+["25","25-breathing.png","25 呼吸练习 · 正念计时","疗愈","跟随呼吸节奏，慢下来。"],
+["26","26-nature-audio.png","26 自然声音 · 沉浸播放器","疗愈","聆听自然声音。"],
+["27","27-emotion-bin-write.png","27 情绪垃圾桶 · 写下烦恼","疗愈","写下此刻想放下的烦恼。"],
+["27A","27a-paper-ball-motion.png","27A 情绪垃圾桶 · 纸团投递动效","疗愈","把烦恼轻轻投进情绪垃圾桶。"],
+["28","28-healing-bouquet.png","28 情绪垃圾桶 · 治愈花束","疗愈","收下一束给自己的治愈花。"],
+["29","29-zodiac-forecast.png","29 星座运势 · 今日星象","疗愈","查看今日星象与幸运提示。"],
+["30","30-lucky-sign.png","30 摇签结果 · 幸运星座签","疗愈","看看今天抽到的幸运签。"],
+["30A","30a-shake-reveal.png","30A 摇一摇 · 动画揭晓","疗愈","摇一摇，揭晓今天的幸运签。"],
+["31","31-taurus-detail.png","31 星座详情 · 金牛座","疗愈","金牛座今日详情。"],
+["32","32-creator-profile.png","32 晚风 · 创作者主页","发现","看看创作者的生活记录。"],
+["33","33-floral-studio.png","33 大花圃 · 插花工坊","花园","挑几枝喜欢的花，搭配一只花瓶。"],
+["34","34-bouquet-collection.png","34 插花工坊 · 花束收藏","花园","把喜欢的花束作品收藏起来。"],
+["35","35-empty-flower-materials.png","35 插花工坊 · 未收获花材","花园","先留一只空花瓶，等花圃里的花盛开。"],
+["36","36-bouquet-detail.png","36 花束收藏 · 作品详情","花园","查看收藏时的花材和花瓶。"]
 ];
-const gallery=document.getElementById('gallery');
-groups.forEach(([title,items])=>{
- const section=document.createElement('section');section.className='section';
- const h=document.createElement('h2');h.textContent=title;
- const grid=document.createElement('div');grid.className='grid';section.append(h,grid);
- items.forEach(([label,file,position])=>{
-  const card=document.createElement('button');card.type='button';card.className='shot';
-  const ph=document.createElement('span');ph.className='ph';
-  const img=document.createElement('img');img.loading='lazy';
-  img.src='assets/figma/'+file+'.png';img.alt=label;
-  ph.append(img);const t=document.createElement('span');t.className='t';t.textContent=label;
-  card.append(ph,t);card.addEventListener('click',()=>openView(img.src,label));grid.append(card);
- });
- gallery.append(section);
-});
-function openView(src,label){const large=document.getElementById('large');large.src=src;large.style.objectFit='contain';large.style.width='auto';large.style.height='auto';document.getElementById('caption').textContent=label;document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden'}
-function closeView(){document.getElementById('detail').classList.remove('open');document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView()});
-</script></body></html>
+const by=Object.fromEntries(P.map(p=>[p[0],p]));
+const navItems=[["07","🌱","花园"],["11","✿","发现"],["17","✎","记录"],["24","☼","疗愈"],["04","♙","我的"]];
+const defaults={page:"07",history:[],plants:3,water:0,harvest:0,night:false,selectedMood:"平静",moods:[],diary:[],worries:[],flowers:["雏菊","郁金香","鸢尾"],vase:"雾粉圆瓶",bouquets:[],name:"未命名花束",followed:false,favorites:[],interests:["植物养成","情绪日记","冥想疗愈"],sound:false,breathing:false,notifications:true,privacy:true,shakeCount:0};
+let S={...defaults,...load()};let modalSaveAction=null;
+function load(){try{return JSON.parse(localStorage.getItem("gardenDayState")||"{}")}catch{return {}}}
+function persist(){localStorage.setItem("gardenDayState",JSON.stringify(S));document.getElementById("saveState").textContent="已保存 · "+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2100)}
+function go(id,replace=false){if(!by[id])return;if(!replace)S.history=[...(S.history||[]),S.page].slice(-30);S.page=id;persist();render();window.scrollTo({top:0,behavior:"smooth"})}
+function back(){const prev=S.history?.pop();S.page=by[prev]?prev:"07";persist();render()}
+function openModal(title,body,save){document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=body;modalSaveAction=save;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show");modalSaveAction=null}
+document.getElementById("modalCancel").onclick=closeModal;document.getElementById("modalSave").onclick=()=>{if(modalSaveAction)modalSaveAction();closeModal();render()};
+document.getElementById("allPages").onclick=()=>go("03");document.getElementById("notify").onclick=()=>go("05");
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+function action(label,fn,primary=false,wide=false){return {label,fn,primary,wide}}
+function actionsFor(id){
+ const A=[];
+ const add=(l,f,p=false,w=false)=>A.push(action(l,f,p,w));
+ const nav=(target,label)=>add(label,()=>go(target));
+ const modal=(title,placeholder,fn,area=false)=>openModal(title,area?'<textarea id="modalInput" placeholder="'+placeholder+'"></textarea>':'<input id="modalInput" placeholder="'+placeholder+'">',()=>fn(document.getElementById("modalInput").value));
+ if(id==="01"){nav("01A","开启今日花园 →");nav("07","已有花园账号 · 直接登录")}
+ if(id==="01A"){nav("01","返回");nav("01B","下一页 →");nav("02","跳过引导")}
+ if(id==="01B"){nav("01A","返回");nav("02","选择我的兴趣");nav("07","先逛今日花园")}
+ if(id==="02"){["植物养成","情绪日记","冥想疗愈","生活灵感","星座运势","城市探索"].forEach(x=>add((S.interests.includes(x)?"✓ ":"＋ ")+x,()=>{S.interests=S.interests.includes(x)?S.interests.filter(v=>v!==x):[...S.interests,x];persist();render()}));add("完成引导",()=>go("07"),true,true)}
+ if(id==="03"){P.forEach(p=>add(p[2],()=>go(p[0]),false,true))}
+ if(id==="04"){nav("05","通知中心");nav("06","个人设置");nav("22","情绪日历");nav("34","花束收藏");add(S.followed?"已关注晚风":"关注创作者",()=>{S.followed=!S.followed;persist();render();toast(S.followed?"已关注":"已取消关注")})}
+ if(id==="05"){add("标记全部已读",()=>toast("已全部标记为已读"),true);nav("06","通知设置")}
+ if(id==="06"){add("通知提醒："+(S.notifications?"开启":"关闭"),()=>{S.notifications=!S.notifications;persist();render()});add("隐私保护："+(S.privacy?"开启":"关闭"),()=>{S.privacy=!S.privacy;persist();render()});add("退出登录",()=>go("01"),false,true)}
+ if(id==="07"){nav("08","进入我的花园");nav("09","打开大花圃");nav("11","探索发现");nav("17","记录今天");nav("24","放松空间");nav("29","今日星象");nav("05","通知中心");nav("33","去插花")}
+ if(id==="08"){add("浇水一次",()=>{S.water++;persist();render();toast("浇水完成，植物状态已更新")},true);add("收获盛开的花",()=>{S.harvest++;persist();render();toast("已收获花材，可前往插花工坊")});nav("09","前往大花圃");nav("33","插花工坊")}
+ if(id==="09"||id==="10"){add("切换到"+(id==="09"?"夜晚":"白昼"),()=>go(id==="09"?"10":"09"));add("照料花圃 +1",()=>{S.plants++;persist();render();toast("花圃已添一朵花")},true);add("收获花材",()=>{S.harvest++;persist();render();toast("花材已收获")});nav("33","去插花")}
+ if(id==="11"){nav("12","AI 灵感");nav("13","好物频道");nav("14","野花专题");nav("15","打开探店详情");nav("16","查看好物详情")}
+ if(id==="12"){nav("11","返回发现");nav("15","查看灵感笔记");nav("13","好物频道")}
+ if(id==="13"){nav("16","打开好物详情");nav("20","分享同款好物");nav("11","返回发现")}
+ if(id==="14"){nav("19","去拍照打卡");nav("11","返回发现")}
+ if(id==="15"){add("收藏这家店",()=>{S.favorites=[...new Set([...S.favorites,"place"] )];persist();toast("已收藏")});nav("19","去这里打卡");nav("32","查看创作者")}
+ if(id==="16"){add("收藏好物",()=>{S.favorites=[...new Set([...S.favorites,"goods"])];persist();toast("已收藏好物")});nav("20","发布同款分享")}
+ if(id==="17"){nav("18","写日记");nav("19","拍照打卡");nav("20","分享好物");nav("21","记录心情");nav("11","关闭并返回发现")}
+ if(id==="18"){add("保存日记",()=>modal("保存日记","写下今天的片段…",v=>{if(v.trim())S.diary.push({text:v,date:new Date().toLocaleDateString("zh-CN")});persist();toast("日记已保存")} ,true),true,true);nav("21","记录此刻心情")}
+ if(id==="19"){add("盖下今日城市印章",()=>{toast("已盖章，今天的城市足迹已记录")},true,true);nav("18","补充一段日记")}
+ if(id==="20"){add("发布分享",()=>modal("分享好物","写下这件好物的名字或使用感受…",v=>{toast(v.trim()?"分享已保存":"请填写分享内容")},true),true,true)}
+ if(id==="21"){["开心","平静","满足","疲惫","焦虑","难过","期待","治愈"].forEach(x=>add((S.selectedMood===x?"✓ ":"")+x,()=>{S.selectedMood=x;persist();render()}));add("保存心情",()=>{S.moods.push({mood:S.selectedMood,date:new Date().toLocaleDateString("zh-CN")});persist();go("22");toast("心情已记录")},true,true)}
+ if(id==="22"){nav("21","记录新的心情");nav("23","查看五月情绪报告");add("查看我的日记",()=>modal("近期日记",S.diary.length?S.diary.map(d=>d.date+" · "+d.text).join("<br>"):"还没有保存日记。",()=>{}),false,true)}
+ if(id==="23"){nav("22","返回情绪日历");nav("21","记录此刻心情")}
+ if(id==="24"){nav("25","开始呼吸练习");nav("26","聆听自然声音");nav("27","放下烦恼");nav("28","领取治愈花束")}
+ if(id==="25"){add(S.breathing?"暂停呼吸练习":"开始呼吸练习",()=>{S.breathing=!S.breathing;persist();render();toast(S.breathing?"跟随圆点吸气、呼气":"练习已暂停")},true,true);nav("26","切换自然声音")}
+ if(id==="26"){add(S.sound?"暂停自然声音":"播放自然声音",()=>{S.sound=!S.sound;persist();render();toast(S.sound?"自然声音播放中":"已暂停")},true,true);nav("25","返回呼吸练习")}
+ if(id==="27"){add("把烦恼投进纸篓",()=>modal("写下想放下的烦恼","把此刻的烦恼写下来…",v=>{if(v.trim()){S.worries.push(v);persist();go("27A");toast("已投递，愿你轻松一点")}},true),true,true);nav("24","暂时返回放松空间")}
+ if(id==="27A"){nav("28","查看治愈花束",true);nav("24","返回放松空间")}
+ if(id==="28"){nav("24","回到放松空间");nav("18","把这份感受写进日记")}
+ if(id==="29"){add("摇一摇，抽取幸运签",()=>{S.shakeCount++;go("30A");toast("幸运签已揭晓")},true,true);nav("31","查看金牛座详情")}
+ if(id==="30"||id==="30A"){nav("29","重新摇签");nav("31","查看星座详情")}
+ if(id==="31"){nav("29","返回今日星象")}
+ if(id==="32"){add(S.followed?"已关注":"关注晚风",()=>{S.followed=!S.followed;persist();render() },true);nav("15","查看探店笔记");nav("16","查看好物分享")}
+ if(id==="33"){["雏菊","郁金香","鸢尾","粉玫瑰"].forEach(x=>add((S.flowers.includes(x)?"✓ ":"＋ ")+x,()=>{S.flowers=S.flowers.includes(x)?S.flowers.filter(v=>v!==x):[...S.flowers,x];persist();render()}));["雾粉圆瓶","晴蓝方瓶","淡紫束口瓶"].forEach(x=>add((S.vase===x?"✓ ":"") + x,()=>{S.vase=x;persist();render()}));add("重置搭配",()=>{S.flowers=[];S.vase="雾粉圆瓶";persist();render()});add("保存作品",()=>{if(!S.flowers.length){toast("先选择喜欢的花材");return}S.bouquets.unshift({name:"未命名花束",flowers:[...S.flowers],vase:S.vase,date:new Date().toLocaleDateString("zh-CN")});persist();go("34");toast("花束已收藏")},true,true);nav("34","打开花束收藏")}
+ if(id==="34"){if(S.bouquets.length){S.bouquets.forEach((b,i)=>add(b.name+" · "+b.flowers.join("、"),()=>{S.activeBouquet=i;go("36")},false,true))}else add("目前还没有收藏作品",()=>go("33"),false,true);nav("33","继续插花")}
+ if(id==="35"){["雾粉圆瓶","晴蓝方瓶","淡紫束口瓶"].forEach(x=>add((S.vase===x?"✓ ":"")+x,()=>{S.vase=x;persist();render()}));nav("09","回大花圃收获");nav("33","回插花工坊")}
+ if(id==="36"){const b=S.bouquets[S.activeBouquet||0];add("为作品取名",()=>modal("为作品取名","输入花束名称…",v=>{if(v.trim()&&b){b.name=v.trim();S.name=v.trim();persist();toast("作品名称已更新")}},false),true,true);add("删除这件收藏",()=>{if(b)S.bouquets.splice(S.activeBouquet||0,1);persist();go("34");toast("已删除收藏")});nav("34","返回花束收藏")}
+ return A;
+}
+function stateText(id){
+ const b=S.bouquets[S.activeBouquet||0];
+ const parts=[];
+ if(id==="08"||id==="09"||id==="10")parts.push("<strong>花圃状态</strong><br>已种植："+S.plants+" 朵 · 已收获："+S.harvest+" 份<br>浇水次数："+S.water);
+ if(id==="21"||id==="22"||id==="23")parts.push("<strong>心情记录</strong><br>当前心情："+S.selectedMood+"<br>已记录："+S.moods.length+" 条");
+ if(id==="18")parts.push("<strong>日记</strong><br>已保存 "+S.diary.length+" 篇");
+ if(id==="27"||id==="27A"||id==="28")parts.push("<strong>已放下的烦恼</strong><br>"+S.worries.length+" 条记录");
+ if(id==="33"||id==="34"||id==="35"||id==="36")parts.push("<strong>插花搭配</strong><br>花材："+(S.flowers.join("、")||"尚未选择")+"<br>花瓶："+S.vase+"<br>收藏作品："+S.bouquets.length+" 件"+(id==="36"&&b?"<br>当前作品："+b.name:""));
+ if(id==="25")parts.push("<strong>呼吸练习</strong><br>"+(S.breathing?"练习进行中 · 放慢呼吸":"尚未开始"));
+ if(id==="26")parts.push("<strong>自然声音</strong><br>"+(S.sound?"正在播放":"已暂停"));
+ if(id==="29"||id==="30"||id==="30A"||id==="31")parts.push("<strong>幸运签</strong><br>已摇签 "+S.shakeCount+" 次 · 今日提示：慢一点，也是在前进。");
+ if(id==="02")parts.push("<strong>已选兴趣</strong><br>"+S.interests.join(" · "));
+ if(id==="04"||id==="06")parts.push("<strong>个人偏好</strong><br>通知："+(S.notifications?"开启":"关闭")+" · 隐私："+(S.privacy?"开启":"关闭"));
+ if(!parts.length)parts.push("<strong>当前进度</strong><br>已记录心情 "+S.moods.length+" 次 · 日记 "+S.diary.length+" 篇 · 收藏花束 "+S.bouquets.length+" 件");
+ return parts.join("<hr style='border:0;border-top:1px solid #dce5d7;margin:10px 0'>");
+}
+function render(){
+ const p=by[S.page]||by["07"],id=p[0];
+ document.getElementById("screen").innerHTML='<img src="assets/figma/'+p[1]+'" alt="'+p[2]+' 原始 Figma 画板">';
+ document.getElementById("screenName").textContent=p[2];
+ document.getElementById("title").textContent=p[2].replace(/^\d+[A-Z]?\s*/,"");
+ document.getElementById("desc").textContent=p[3]+" · "+p[4];
+ document.getElementById("crumb").textContent="GARDEN DAY / "+p[3]+" / "+p[2];
+ document.getElementById("actions").innerHTML="";
+ actionsFor(id).forEach(a=>{const b=document.createElement("button");b.className="action"+(a.primary?" primary":"")+(a.wide?" wide":"");b.textContent=a.label;b.onclick=a.fn;document.getElementById("actions").appendChild(b)});
+ document.getElementById("state").innerHTML=stateText(id);
+ document.getElementById("nav").innerHTML=navItems.map(([target,icon,label])=>'<button class="'+(p[3]===label?"active":"")+'" data-target="'+target+'"><span>'+icon+'</span><span>'+label+'</span></button>').join("");
+ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.target));
+}
+function modal(title,placeholder,fn,area=false){openModal(title,area?'<textarea id="modalInput" placeholder="'+placeholder+'"></textarea>':'<input id="modalInput" placeholder="'+placeholder+'">',()=>fn(document.getElementById("modalInput").value))}
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();if(e.altKey&&e.key==="ArrowLeft")back()});
+window.addEventListener("popstate",()=>back());
+render();persist();
+</script>
+</body></html>
