@@ -5,7 +5,7 @@
 <title>今日花园 · Garden Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101116;color:#f7f7f7;font-family:Inter,"Noto Sans SC",sans-serif;padding:56px 32px 80px}.wrap{max-width:1240px;margin:auto}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#a7acc1;display:inline-block;margin-bottom:22px}.back:hover{color:#b179f4}h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{color:#a7acc1;font-size:15px;line-height:1.7;margin:12px 0 8px}.meta{color:#6b6f8c;font-size:13px;margin-bottom:42px}.section{margin:40px 0}.section h2{font-size:15px;font-weight:600;color:#b179f4;letter-spacing:1px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.shot{display:block;background:#1e2028;border-radius:18px;padding:14px 14px 12px;transition:transform .15s,background .15s;cursor:pointer;border:0;text-align:left;color:inherit}.shot:hover{transform:translateY(-3px);background:#282a36}.ph{display:block;position:relative;width:100%;aspect-ratio:402/958;border-radius:12px;overflow:hidden;background:#e7ece3}.ph img{width:100%;height:100%;object-fit:contain;display:block}.t{font-size:13px;font-weight:600;margin-top:12px;display:block}.detail{position:fixed;inset:0;background:#090a0df5;z-index:9;display:none;flex-direction:column;align-items:center;overflow:auto;padding:0 0 24px;backdrop-filter:blur(8px)}.detail.open{display:flex}.viewer{position:relative;width:max-content;height:auto;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:20px 16px 56px}.stage{position:relative;display:inline-block;line-height:0;flex:none}.stage img{display:block;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;border-radius:4px;box-shadow:0 18px 70px #0009}.screen-nav{position:sticky;top:0;z-index:12;width:100%;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#171821f2;border-bottom:1px solid #343644;backdrop-filter:blur(10px)}.screen-tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}.screen-tab,.nav-btn{border:1px solid #3a3d4a;background:#252834;color:#e6e7ed;border-radius:999px;padding:8px 12px;font-size:12px;white-space:nowrap;cursor:pointer}.screen-tab.active{background:#d9e9d8;color:#263b2d;border-color:#d9e9d8}.nav-btn{border-radius:9px}.nav-btn:disabled{opacity:.35;cursor:not-allowed}.viewer-title{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.hotspots{position:absolute;inset:0;pointer-events:none}.hotspot{position:absolute;border:0;background:transparent;border-radius:10px;pointer-events:auto;cursor:pointer;outline-offset:2px}.hotspot:focus-visible{outline:2px solid #648b73;background:#648b7320}.app-tabs{position:sticky;bottom:0;z-index:12;display:flex;justify-content:center;gap:6px;width:100%;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#171821f5;border-top:1px solid #343644;backdrop-filter:blur(10px)}.app-tab{flex:1;max-width:112px;border:1px solid #3a3d4a;background:#252834;color:#e6e7ed;border-radius:12px;padding:10px 5px;font-size:12px;cursor:pointer}.app-tab.active{background:#d9e9d8;color:#263b2d;border-color:#d9e9d8}.close{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#282a36;color:#fff;font-size:22px;cursor:pointer}.viewer-title{position:absolute;bottom:-32px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.footer{color:#6b6f8c;font-size:12px;border-top:1px solid #2a2c36;padding-top:20px;margin-top:56px}
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f7f7f7;font-family:Inter,"Noto Sans SC",sans-serif;padding:56px 32px 80px}.wrap{max-width:1240px;margin:auto}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#a7acc1;display:inline-block;margin-bottom:22px}.back:hover{color:#b179f4}h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{color:#a7acc1;font-size:15px;line-height:1.7;margin:12px 0 8px}.meta{color:#6b6f8c;font-size:13px;margin-bottom:42px}.section{margin:40px 0}.section h2{font-size:15px;font-weight:600;color:#b179f4;letter-spacing:1px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.shot{display:block;background:#1e2028;border-radius:18px;padding:14px 14px 12px;transition:transform .15s,background .15s;cursor:pointer;border:0;text-align:left;color:inherit}.shot:hover{transform:translateY(-3px);background:#282a36}.ph{display:block;position:relative;width:100%;aspect-ratio:402/958;border-radius:12px;overflow:hidden;background:#e7ece3}.ph img{width:100%;height:100%;object-fit:contain;display:block}.t{font-size:13px;font-weight:600;margin-top:12px;display:block}.detail{position:fixed;inset:0;background:#090a0df5;z-index:9;display:none;flex-direction:column;align-items:center;overflow:auto;padding:0 0 24px;backdrop-filter:blur(8px)}.detail.open{display:flex}.viewer{position:relative;width:max-content;height:auto;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:20px 16px 56px}.stage{position:relative;display:inline-block;line-height:0;flex:none}.stage img{display:block;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;border-radius:4px;box-shadow:0 18px 70px #0009}.screen-nav{position:sticky;top:0;z-index:12;width:100%;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#171821f2;border-bottom:1px solid #343644;backdrop-filter:blur(10px)}.screen-tabs{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}.screen-tab,.nav-btn{border:1px solid #3a3d4a;background:#252834;color:#e6e7ed;border-radius:999px;padding:8px 12px;font-size:12px;white-space:nowrap;cursor:pointer}.screen-tab.active{background:#d9e9d8;color:#263b2d;border-color:#d9e9d8}.nav-btn{border-radius:9px}.nav-btn:disabled{opacity:.35;cursor:not-allowed}.viewer-title{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.hotspots{position:absolute;inset:0;pointer-events:none}.hotspot{position:absolute;border:0;background:transparent;border-radius:10px;pointer-events:auto;cursor:pointer;outline-offset:2px}.hotspot:focus-visible{outline:2px solid #648b73;background:#648b7320}.close{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#282a36;color:#fff;font-size:22px;cursor:pointer}.viewer-title{position:absolute;bottom:-32px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.footer{color:#6b6f8c;font-size:12px;border-top:1px solid #2a2c36;padding-top:20px;margin-top:56px}
 @media(max-width:650px){body{padding:30px 16px 50px}h1{font-size:28px}.sub{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shot{padding:9px;border-radius:14px}.t{font-size:11px}.screen-nav{gap:5px;padding:8px 7px}.screen-tab,.nav-btn{padding:7px 9px;font-size:11px}.viewer{padding:16px 10px 48px}.close{right:-7px;top:-8px}}
 </style>
 </head>
@@ -15,7 +15,7 @@
 <p class="sub">GARDEN DAY · 把每一天种成喜欢的样子，从一朵花开始给心情留一片空地。植物养成/每日日记/好物分享/城市探店/旅行打卡/疗愈，为一体的治愈系APP设计。</p>
 <div class="meta">设计调研 赵越（ZHAO YUE） · FIGMA ORIGINAL FRAMES · 39 SCREENS</div><p class="meta" style="margin-top:-28px;color:#9ca3b5">点击任意屏幕以实际尺寸打开，可通过标签栏和按钮在屏幕间跳转。</p>
 <div id="gallery"></div><div class="footer">GARDEN DAY · FIGMA SCREEN MAP</div></div>
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="画板原图预览" onclick="if(event.target===this)closeView()"><div class="screen-nav"><button class="nav-btn" id="prevScreen" onclick="stepScreen(-1)">上一屏</button><div class="screen-tabs" id="screenTabs"></div><button class="nav-btn" id="nextScreen" onclick="stepScreen(1)">下一屏</button><button class="close" style="position:static;flex:none" onclick="closeView()" aria-label="关闭">×</button></div><div class="viewer"><div class="stage" id="stage"><img id="large" alt=""><div class="hotspots" id="hotspots"></div></div><div class="viewer-title" id="caption"></div></div><div class="app-tabs" id="appTabs"><button class="app-tab" data-target="11-discover-home">发现</button><button class="app-tab" data-target="17-record-shortcuts">记录</button><button class="app-tab" data-target="24-wellness-space">疗愈</button><button class="app-tab" data-target="04-profile">我的</button></div></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="画板原图预览" onclick="if(event.target===this)closeView()"><div class="screen-nav"><button class="nav-btn" id="prevScreen" onclick="stepScreen(-1)">上一屏</button><div class="screen-tabs" id="screenTabs"></div><button class="nav-btn" id="nextScreen" onclick="stepScreen(1)">下一屏</button><button class="close" style="position:static;flex:none" onclick="closeView()" aria-label="关闭">×</button></div><div class="viewer"><div class="stage" id="stage"><img id="large" alt=""><div class="hotspots" id="hotspots"></div></div><div class="viewer-title" id="caption"></div></div></div>
 <script>
 const groups=[
 ["引导与导航",[
@@ -86,47 +86,46 @@ function buildScreenTabs(current){
  categories.forEach(category=>{const b=document.createElement("button");b.className="screen-tab"+(allScreens.find(x=>x.file===current)?.category===category?" active":"");b.textContent=category;b.onclick=()=>{const first=allScreens.find(x=>x.category===category);if(first)openPage(first.file)};host.append(b)});
 }
 function stepScreen(delta){const i=allScreens.findIndex(x=>x.file===activeScreen);const next=allScreens[Math.max(0,Math.min(allScreens.length-1,i+delta))];if(next)openPage(next.file)}
-document.querySelectorAll(".app-tab").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.target)));
-function syncAppTabs(current){const section=allScreens.find(x=>x.file===current)?.category;document.querySelectorAll(".app-tab").forEach(b=>b.classList.toggle("active",b.dataset.target===current||((b.dataset.target==="11-discover-home"&&section==="发现")||(b.dataset.target==="17-record-shortcuts"&&section==="记录")||(b.dataset.target==="24-wellness-space"&&section==="疗愈")||(b.dataset.target==="04-profile"&&current==="04-profile"))));}
+
 function openView(src,label,file){
  const large=document.getElementById('large');large.onload=()=>{large.style.width=large.naturalWidth+"px";large.style.height=large.naturalHeight+"px"};large.src=src;large.style.objectFit='contain';large.style.width='auto';large.style.height='auto';
  document.getElementById('caption').textContent=label;document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';
  const hs=document.getElementById('hotspots');hs.innerHTML='';
  const current=file||((src.split('/').pop()||'').replace('.png',''));activeScreen=current;buildScreenTabs(current);
- const idx=allScreens.findIndex(x=>x.file===current);document.getElementById("prevScreen").disabled=idx<=0;document.getElementById("nextScreen").disabled=idx<0||idx>=allScreens.length-1;syncAppTabs(current);
+ const idx=allScreens.findIndex(x=>x.file===current);document.getElementById("prevScreen").disabled=idx<=0;document.getElementById("nextScreen").disabled=idx<0||idx>=allScreens.length-1;
  const add=(x,y,w,h,title,target)=>makeHotspot(hs,x/402*100,y/874*100,w/402*100,h/874*100,title,target);
- const commonTabs=()=>{add(10,811,76,57,'花园','07-home');add(86,811,76,57,'发现','11-discover-home');add(163,811,76,57,'记录','17-record-shortcuts');add(239,811,76,57,'疗愈','24-wellness-space');add(316,811,76,57,'我的','04-profile')};
+
  if(current==='07-home'){
   hs.innerHTML='';
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
   add(283,179,57,14,'情绪日历','22-mood-calendar');add(31,206,51,51,'选择心情','21-mood-picker');
   add(33,303,75,44,'进入我的花园','08-my-garden');add(90,620,254,52,'今日星座','29-zodiac-forecast');
-  add(326,716,60,27,'发现推荐','11-discover-home');commonTabs();
+  add(326,716,60,27,'发现推荐','11-discover-home');
  } else if(current==='11-discover-home'){
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
   add(321,83,44,32,'AI拍照搜索','12-discover-ai');
   add(18,230,370,116,'打开精选频道','13-discover-goods');
   add(18,399,180,267,'打开推荐内容','15-place-detail');
-  add(18,676,180,198,'打开周末旅行','15-place-detail');commonTabs();
+  add(18,676,180,198,'打开周末旅行','15-place-detail');
  } else if(current==='17-record-shortcuts'){
   add(22,628,176,86,'每日日记','18-diary-editor');add(208,628,176,86,'好物分享','20-share-goods');
-  add(22,724,176,86,'城市探店','19-city-stamp');add(208,724,176,86,'心情记录','21-mood-picker');commonTabs();
+  add(22,724,176,86,'城市探店','19-city-stamp');add(208,724,176,86,'心情记录','21-mood-picker');
  } else if(current==='24-wellness-space'){
   add(203,80,181,33,'疗愈内容入口','25-breathing');add(133,422,139,48,'自然声音','26-nature-audio');
-  add(18,578,370,70,'纸团投递','27-emotion-bin-write');commonTabs();
+  add(18,578,370,70,'纸团投递','27-emotion-bin-write');
  } else if(current==='08-my-garden'){
-  add(301,234,49,49,'切换夜晚花园','10-big-garden-night');commonTabs();
+  add(301,234,49,49,'切换夜晚花园','10-big-garden-night');
  } else if(current==='21-mood-picker'){
   add(0,10,44,44,'返回记录','17-record-shortcuts');add(0,772,370,47,'保存心情','22-mood-calendar');
  } else if(current==='22-mood-calendar'){
-  add(0,10,44,44,'返回','07-home');add(60,90,280,70,'查看情绪报告','23-mood-report');commonTabs();
+  add(0,10,44,44,'返回','07-home');add(60,90,280,70,'查看情绪报告','23-mood-report');
  } else if(current==='29-zodiac-forecast'){
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
-  add(150,360,110,110,'摇一摇抽签','30a-shake-reveal');add(16,811,76,57,'花园','07-home');add(86,811,76,57,'发现','11-discover-home');add(163,811,76,57,'记录','17-record-shortcuts');add(239,811,76,57,'疗愈','24-wellness-space');add(316,811,76,57,'我的','04-profile');
+  add(150,360,110,110,'摇一摇抽签','30a-shake-reveal');
  } else if(current==='10-big-garden-night'){
-  add(0,10,44,44,'返回白昼花园','08-my-garden');commonTabs();
+  add(0,10,44,44,'返回白昼花园','08-my-garden');
  } else {
-  makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');commonTabs();
+  makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');
  }
 }
 
