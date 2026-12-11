@@ -97,6 +97,12 @@ function openView(src,label,file){
 
  if(current==='01-welcome'){
   add(24,733,354,47,'开启今日花园','01a-onboarding-flower');
+ } else if(current==='01a-onboarding-flower'){
+  add(24,733,354,47,'下一页','01b-onboarding-mood');
+ } else if(current==='01b-onboarding-mood'){
+  add(24,733,354,47,'选择我的兴趣','02-interests');
+ } else if(current==='02-interests'){
+  add(24,733,354,47,'完成设置','04-profile');
  } else if(current==='07-home'){
   hs.innerHTML='';
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
