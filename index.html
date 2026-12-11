@@ -95,7 +95,9 @@ function openView(src,label,file){
  const idx=allScreens.findIndex(x=>x.file===current);document.getElementById("prevScreen").disabled=idx<=0;document.getElementById("nextScreen").disabled=idx<0||idx>=allScreens.length-1;
  const add=(x,y,w,h,title,target)=>makeHotspot(hs,x/402*100,y/874*100,w/402*100,h/874*100,title,target);
 
- if(current==='07-home'){
+ if(current==='01-welcome'){
+  add(24,733,354,47,'开启今日花园','01a-onboarding-flower');
+ } else if(current==='07-home'){
   hs.innerHTML='';
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
   add(283,179,57,14,'情绪日历','22-mood-calendar');add(31,206,51,51,'选择心情','21-mood-picker');
