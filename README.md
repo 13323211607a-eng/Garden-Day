@@ -12,3 +12,5 @@
 
 ## 发布
 仓库通过 GitHub Actions 部署到 GitHub Pages。首次发布前，请在 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。
+
+GitHub Pages source: GitHub Actions.
