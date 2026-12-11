@@ -107,7 +107,7 @@ function openView(src,label,file){
   hs.innerHTML='';
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
   add(283,179,57,14,'情绪日历','22-mood-calendar');add(31,206,51,51,'选择心情','21-mood-picker');
-  add(33,303,75,44,'进入我的花园','08-my-garden');add(90,620,254,52,'今日星座','29-zodiac-forecast');
+  add(33,303,75,44,'我的花园','08-my-garden');add(90,620,254,52,'今日星座','29-zodiac-forecast');
   add(326,716,60,27,'发现推荐','11-discover-home');
  } else if(current==='11-discover-home'){
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
@@ -123,6 +123,8 @@ function openView(src,label,file){
   add(18,578,370,70,'纸团投递','27-emotion-bin-write');
  } else if(current==='08-my-garden'){
   add(301,234,49,49,'切换夜晚花园','10-big-garden-night');
+ } else if(current==='09-big-garden-day'){
+  add(301,234,49,49,'夜晚','10-big-garden-night');
  } else if(current==='21-mood-picker'){
   add(0,10,44,44,'返回记录','17-record-shortcuts');add(0,772,370,47,'保存心情','22-mood-calendar');
  } else if(current==='22-mood-calendar'){
@@ -131,7 +133,7 @@ function openView(src,label,file){
   add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
   add(150,360,110,110,'摇一摇抽签','30a-shake-reveal');
  } else if(current==='10-big-garden-night'){
-  add(0,10,44,44,'返回白昼花园','08-my-garden');
+  add(0,10,44,44,'返回白昼花园','09-big-garden-day');
  } else {
   makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');
  }
