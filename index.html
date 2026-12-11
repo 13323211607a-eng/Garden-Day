@@ -5,7 +5,7 @@
 <title>今日花园 · Garden Day</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#101116;color:#f7f7f7;font-family:Inter,"Noto Sans SC",sans-serif;padding:56px 32px 80px}.wrap{max-width:1240px;margin:auto}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#a7acc1;display:inline-block;margin-bottom:22px}.back:hover{color:#b179f4}h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{color:#a7acc1;font-size:15px;line-height:1.7;margin:12px 0 8px}.meta{color:#6b6f8c;font-size:13px;margin-bottom:42px}.section{margin:40px 0}.section h2{font-size:15px;font-weight:600;color:#b179f4;letter-spacing:1px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.shot{display:block;background:#1e2028;border-radius:18px;padding:14px 14px 12px;transition:transform .15s,background .15s;cursor:pointer;border:0;text-align:left;color:inherit}.shot:hover{transform:translateY(-3px);background:#282a36}.ph{display:block;position:relative;width:100%;aspect-ratio:402/958;border-radius:12px;overflow:hidden;background:#e7ece3}.ph img{width:100%;height:100%;object-fit:contain;display:block}.t{font-size:13px;font-weight:600;margin-top:12px;display:block}.detail{position:fixed;inset:0;background:#090a0ddd;z-index:9;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.detail.open{display:flex}.viewer{position:relative;width:min(460px,90vw);height:min(92vh,1000px);display:flex;align-items:center;justify-content:center}.viewer.cropped{width:min(360px,90vw)}.viewer img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 70px #0009}.close{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#282a36;color:#fff;font-size:22px;cursor:pointer}.viewer-title{position:absolute;bottom:-32px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.footer{color:#6b6f8c;font-size:12px;border-top:1px solid #2a2c36;padding-top:20px;margin-top:56px}
+*{box-sizing:border-box}body{margin:0;background:#101116;color:#f7f7f7;font-family:Inter,"Noto Sans SC",sans-serif;padding:56px 32px 80px}.wrap{max-width:1240px;margin:auto}a{color:inherit;text-decoration:none}.back{font-size:13px;color:#a7acc1;display:inline-block;margin-bottom:22px}.back:hover{color:#b179f4}h1{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:0}.sub{color:#a7acc1;font-size:15px;line-height:1.7;margin:12px 0 8px}.meta{color:#6b6f8c;font-size:13px;margin-bottom:42px}.section{margin:40px 0}.section h2{font-size:15px;font-weight:600;color:#b179f4;letter-spacing:1px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}.shot{display:block;background:#1e2028;border-radius:18px;padding:14px 14px 12px;transition:transform .15s,background .15s;cursor:pointer;border:0;text-align:left;color:inherit}.shot:hover{transform:translateY(-3px);background:#282a36}.ph{display:block;position:relative;width:100%;aspect-ratio:402/958;border-radius:12px;overflow:hidden;background:#e7ece3}.ph img{width:100%;height:100%;object-fit:contain;display:block}.t{font-size:13px;font-weight:600;margin-top:12px;display:block}.detail{position:fixed;inset:0;background:#090a0ddd;z-index:9;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}.detail.open{display:flex}.viewer{position:relative;width:min(460px,90vw);height:min(92vh,1000px);display:flex;align-items:center;justify-content:center}.viewer.cropped{width:min(360px,90vw)}.stage{position:relative;display:inline-block;max-width:100%;max-height:100%;line-height:0}.stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 18px 70px #0009}.hotspots{position:absolute;inset:0;pointer-events:none}.hotspot{position:absolute;border:0;background:transparent;border-radius:10px;pointer-events:auto;cursor:pointer;outline-offset:2px}.hotspot:focus-visible{outline:2px solid #648b73;background:#648b7320}.close{position:absolute;right:-12px;top:-12px;width:38px;height:38px;border:0;border-radius:50%;background:#282a36;color:#fff;font-size:22px;cursor:pointer}.viewer-title{position:absolute;bottom:-32px;left:0;right:0;text-align:center;color:#d9d9e1;font-size:12px}.footer{color:#6b6f8c;font-size:12px;border-top:1px solid #2a2c36;padding-top:20px;margin-top:56px}
 @media(max-width:650px){body{padding:30px 16px 50px}h1{font-size:28px}.sub{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shot{padding:9px;border-radius:14px}.t{font-size:11px}.viewer{width:90vw;height:82vh}.close{right:-7px;top:-8px}}
 </style>
 </head>
@@ -15,7 +15,7 @@
 <p class="sub">GARDEN DAY · 按照 Figma 原始画板展示</p>
 <div class="meta">FIGMA ORIGINAL FRAMES · 39 SCREENS</div>
 <div id="gallery"></div><div class="footer">GARDEN DAY · FIGMA SCREEN MAP</div></div>
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="画板原图预览" onclick="if(event.target===this)closeView()"><div class="viewer"><button class="close" onclick="closeView()" aria-label="关闭">×</button><img id="large" alt=""><div class="viewer-title" id="caption"></div></div></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="画板原图预览" onclick="if(event.target===this)closeView()"><div class="viewer"><button class="close" onclick="closeView()" aria-label="关闭">×</button><div class="stage" id="stage"><img id="large" alt=""><div class="hotspots" id="hotspots"></div></div><div class="viewer-title" id="caption"></div></div></div>
 <script>
 const groups=[
 ["引导与导航",[
@@ -48,11 +48,57 @@ groups.forEach(([title,items])=>{
   const img=document.createElement('img');img.loading='lazy';
   img.src='assets/figma/'+file+'.png';img.alt=label;
   ph.append(img);const t=document.createElement('span');t.className='t';t.textContent=label;
-  card.append(ph,t);card.addEventListener('click',()=>openView(img.src,label));grid.append(card);
+  card.append(ph,t);card.addEventListener('click',()=>openView(img.src,label,file));grid.append(card);
  });
  gallery.append(section);
 });
-function openView(src,label){const large=document.getElementById('large');large.src=src;large.style.objectFit='contain';large.style.width='auto';large.style.height='auto';document.getElementById('caption').textContent=label;document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden'}
+const pageTargets={
+ '01-welcome':'01a-onboarding-flower','01a-onboarding-flower':'01b-onboarding-mood','01b-onboarding-mood':'02-interests','02-interests':'07-home',
+ '03-page-map':'07-home','04-profile':'07-home','05-notifications':'07-home','06-settings':'07-home',
+ '07-home':'07-home','08-my-garden':'07-home','09-big-garden-day':'08-my-garden','10-big-garden-night':'09-big-garden-day',
+ '11-discover-home':'07-home','12-discover-ai':'11-discover-home','13-discover-goods':'11-discover-home','14-wildflower-topic':'11-discover-home',
+ '15-place-detail':'14-wildflower-topic','16-goods-detail':'13-discover-goods','17-record-shortcuts':'07-home','18-diary-editor':'17-record-shortcuts',
+ '19-city-stamp':'17-record-shortcuts','20-share-goods':'17-record-shortcuts','21-mood-picker':'07-home','22-mood-calendar':'07-home','23-mood-report':'22-mood-calendar',
+ '24-wellness-space':'07-home','25-breathing':'24-wellness-space','26-nature-audio':'24-wellness-space','27-emotion-bin-write':'24-wellness-space',
+ '27a-paper-ball-motion':'27-emotion-bin-write','28-healing-bouquet':'24-wellness-space','29-zodiac-forecast':'07-home','30-lucky-sign':'29-zodiac-forecast',
+ '30a-shake-reveal':'29-zodiac-forecast','31-taurus-detail':'29-zodiac-forecast','32-creator-profile':'15-place-detail',
+ '33-floral-studio':'09-big-garden-day','34-bouquet-collection':'33-floral-studio','35-empty-flower-materials':'09-big-garden-day','36-bouquet-detail':'34-bouquet-collection'
+};
+const labels={
+ '03-page-map':'页面地图','05-notifications':'通知','21-mood-picker':'心情选择','22-mood-calendar':'情绪日历','08-my-garden':'我的花园',
+ '29-zodiac-forecast':'星座','11-discover-home':'发现','17-record-shortcuts':'记录','24-wellness-space':'疗愈','04-profile':'我的'
+};
+function makeHotspot(parent,x,y,w,h,title,target){
+ const b=document.createElement('button');b.type='button';b.className='hotspot';b.setAttribute('aria-label',title);
+ b.title=title;b.style.left=x+'%';b.style.top=y+'%';b.style.width=w+'%';b.style.height=h+'%';
+ b.addEventListener('click',()=>openPage(target));parent.append(b);
+}
+function openPage(file){
+ const img=document.querySelector('img[src$="'+file+'.png"]');
+ if(img) openView(img.src,labels[file]||img.alt,file);
+ else {const target=document.querySelector('.shot img[src$="'+file+'.png"]');if(target)openView(target.src,labels[file]||target.alt,file);}
+}
+function openView(src,label,file){
+ const large=document.getElementById('large');large.src=src;large.style.objectFit='contain';large.style.width='auto';large.style.height='auto';
+ document.getElementById('caption').textContent=label;document.getElementById('detail').classList.add('open');document.body.style.overflow='hidden';
+ const hs=document.getElementById('hotspots');hs.innerHTML='';
+ const current=file||((src.split('/').pop()||'').replace('.png',''));
+ if(current==='07-home'){
+  makeHotspot(hs,3.5,1.5,12,6,'打开页面地图','03-page-map');
+  makeHotspot(hs,84,1.5,12,6,'通知中心','05-notifications');
+  makeHotspot(hs,69,10.5,18,4.5,'情绪日历','22-mood-calendar');
+  makeHotspot(hs,4,16.5,92,7.5,'选择今日心情','21-mood-picker');
+  makeHotspot(hs,4,23.5,92,24,'进入我的花园','08-my-garden');
+  makeHotspot(hs,4,48,92,10,'查看今日星座','29-zodiac-forecast');
+  makeHotspot(hs,4,58,92,9,'发现更多内容','11-discover-home');
+  makeHotspot(hs,4,89,17,9,'发现','11-discover-home');
+  makeHotspot(hs,21,89,17,9,'记录','17-record-shortcuts');
+  makeHotspot(hs,40,89,20,9,'疗愈','24-wellness-space');
+  makeHotspot(hs,80,89,17,9,'我的','04-profile');
+ } else {
+  makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');
+ }
+}
 function closeView(){document.getElementById('detail').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView()});
 </script></body></html>
