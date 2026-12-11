@@ -94,26 +94,44 @@ function openView(src,label,file){
  const hs=document.getElementById('hotspots');hs.innerHTML='';
  const current=file||((src.split('/').pop()||'').replace('.png',''));activeScreen=current;buildScreenTabs(current);
  const idx=allScreens.findIndex(x=>x.file===current);document.getElementById("prevScreen").disabled=idx<=0;document.getElementById("nextScreen").disabled=idx<0||idx>=allScreens.length-1;syncAppTabs(current);
- if(current==='07-home'){
-  makeHotspot(hs,3.5,1.5,12,6,'打开页面地图','03-page-map');
-  makeHotspot(hs,84,1.5,12,6,'通知中心','05-notifications');
-  makeHotspot(hs,69,10.5,18,4.5,'情绪日历','22-mood-calendar');
-  makeHotspot(hs,4,16.5,92,7.5,'选择今日心情','21-mood-picker');
-  makeHotspot(hs,4,23.5,92,24,'进入我的花园','08-my-garden');
-  makeHotspot(hs,4,48,92,10,'查看今日星座','29-zodiac-forecast');
-  makeHotspot(hs,4,58,92,9,'发现更多内容','11-discover-home');
-  makeHotspot(hs,4,89,17,9,'发现','11-discover-home');
-  makeHotspot(hs,21,89,17,9,'记录','17-record-shortcuts');
-  makeHotspot(hs,40,89,20,9,'疗愈','24-wellness-space');
-  makeHotspot(hs,80,89,17,9,'我的','04-profile');
- } else {
-  makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');
-  makeHotspot(hs,3,89,21,9,'发现','11-discover-home');
-  makeHotspot(hs,27,89,21,9,'记录','17-record-shortcuts');
-  makeHotspot(hs,51,89,21,9,'疗愈','24-wellness-space');
-  makeHotspot(hs,76,89,21,9,'我的','04-profile');
- }
+ // Page-specific prototype hotspots are added above after the screen is rendered.
 }
+
+ const add=(x,y,w,h,title,target)=>makeHotspot(hs,x/402*100,y/874*100,w/402*100,h/874*100,title,target);
+ const commonTabs=()=>{add(10,811,76,57,'花园','07-home');add(86,811,76,57,'发现','11-discover-home');add(163,811,76,57,'记录','17-record-shortcuts');add(239,811,76,57,'疗愈','24-wellness-space');add(316,811,76,57,'我的','04-profile')};
+ if(current==='07-home'){
+  hs.innerHTML='';
+  add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
+  add(283,179,57,14,'情绪日历','22-mood-calendar');add(31,206,51,51,'选择心情','21-mood-picker');
+  add(33,303,75,44,'进入我的花园','08-my-garden');add(90,620,254,52,'今日星座','29-zodiac-forecast');
+  add(326,716,60,27,'发现推荐','11-discover-home');commonTabs();
+ } else if(current==='11-discover-home'){
+  add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
+  add(321,83,44,32,'AI拍照搜索','12-discover-ai');
+  add(18,230,370,116,'打开精选频道','13-discover-goods');
+  add(18,399,180,267,'打开推荐内容','15-place-detail');
+  add(18,676,180,198,'打开周末旅行','15-place-detail');commonTabs();
+ } else if(current==='17-record-shortcuts'){
+  add(22,628,176,86,'每日日记','18-diary-editor');add(208,628,176,86,'好物分享','20-share-goods');
+  add(22,724,176,86,'城市探店','19-city-stamp');add(208,724,176,86,'心情记录','21-mood-picker');commonTabs();
+ } else if(current==='24-wellness-space'){
+  add(203,80,181,33,'疗愈内容入口','25-breathing');add(133,422,139,48,'自然声音','26-nature-audio');
+  add(18,578,370,70,'纸团投递','27-emotion-bin-write');commonTabs();
+ } else if(current==='08-my-garden'){
+  add(301,234,49,49,'切换夜晚花园','10-big-garden-night');commonTabs();
+ } else if(current==='21-mood-picker'){
+  add(0,10,44,44,'返回记录','17-record-shortcuts');add(0,772,370,47,'保存心情','22-mood-calendar');
+ } else if(current==='22-mood-calendar'){
+  add(0,10,44,44,'返回','07-home');add(60,90,280,70,'查看情绪报告','23-mood-report');commonTabs();
+ } else if(current==='29-zodiac-forecast'){
+  add(16,15,44,44,'页面地图','03-page-map');add(342,15,44,44,'通知中心','05-notifications');
+  add(150,360,110,110,'摇一摇抽签','30a-shake-reveal');add(16,811,76,57,'花园','07-home');add(86,811,76,57,'发现','11-discover-home');add(163,811,76,57,'记录','17-record-shortcuts');add(239,811,76,57,'疗愈','24-wellness-space');add(316,811,76,57,'我的','04-profile');
+ } else if(current==='10-big-garden-night'){
+  add(0,10,44,44,'返回白昼花园','08-my-garden');commonTabs();
+ } else {
+  makeHotspot(hs,0,0,15,8,'返回上一页',pageTargets[current]||'07-home');commonTabs();
+ }
+
 function closeView(){document.getElementById('detail').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView()});
 </script></body></html>
